@@ -1,0 +1,88 @@
+{
+  "version": "1.0.0",
+  "lastScanned": 1777625356355,
+  "projectRoot": "E:\\Data_Analysis",
+  "techStack": {
+    "languages": [],
+    "frameworks": [],
+    "packageManager": null,
+    "runtime": null
+  },
+  "build": {
+    "buildCommand": null,
+    "testCommand": null,
+    "lintCommand": null,
+    "devCommand": null,
+    "scripts": {}
+  },
+  "conventions": {
+    "namingStyle": null,
+    "importStyle": null,
+    "testPattern": null,
+    "fileOrganization": null
+  },
+  "structure": {
+    "isMonorepo": false,
+    "workspaces": [],
+    "mainDirectories": [],
+    "gitBranches": {
+      "defaultBranch": "main",
+      "branchingStrategy": null
+    }
+  },
+  "customNotes": [],
+  "directoryMap": {
+    "pictures": {
+      "path": "pictures",
+      "purpose": null,
+      "fileCount": 16,
+      "lastAccessed": 1777625356315,
+      "keyFiles": [
+        "Figure_1.png",
+        "Figure_2.png",
+        "Figure_3.png",
+        "Figure_4.png",
+        "newplot6.png"
+      ]
+    },
+    "questionair": {
+      "path": "questionair",
+      "purpose": null,
+      "fileCount": 7,
+      "lastAccessed": 1777625356316,
+      "keyFiles": [
+        "diagnose_survey.py",
+        "questionair.ipynb",
+        "questionair_optimized.py",
+        "README_问卷脚本使用说明.md",
+        "survey_screenshot.png"
+      ]
+    },
+    "reptile": {
+      "path": "reptile",
+      "purpose": null,
+      "fileCount": 6,
+      "lastAccessed": 1777625356316,
+      "keyFiles": [
+        "4-3.xlsx",
+        "analysis.ipynb",
+        "H3_AP202511161782302388_1.pdf",
+        "tmall.csv",
+        "tmall2.csv"
+      ]
+    },
+    "微机原理绘图": {
+      "path": "微机原理绘图",
+      "purpose": null,
+      "fileCount": 3,
+      "lastAccessed": 1777625356319,
+      "keyFiles": [
+        "bubble_sort.png",
+        "score_sort_sum.png",
+        "score_sum_loop.png"
+      ]
+    }
+  },
+  "hotPaths": [],
+  "userDirectives": []
+}

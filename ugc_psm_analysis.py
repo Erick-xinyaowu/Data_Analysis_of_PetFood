@@ -69,8 +69,8 @@ for lv in order:
 # ── 绘制 100% 堆叠柱状图 ─────────────────────────────────────────
 fig1, ax1 = plt.subplots(figsize=(8, 6))
 
-COLOR_UGC   = '#81d4e3'   # 有买家秀 - 红
-COLOR_NOUGC = '#bdc3c7'   # 无买家秀 - 灰
+COLOR_UGC   = '#2E54A1'   # 有买家秀 - 深蓝
+COLOR_NOUGC = '#DAE3F5'   # 无买家秀 - 浅蓝
 
 x_pos  = np.arange(len(order))
 bar_w  = 0.52
@@ -88,7 +88,7 @@ for i, s in enumerate(summary):
         ax1.text(x_pos[i], s['no_rate'] / 2,
                  f"{s['no_rate']:.1f}%\n(n={s['no_ugc']})",
                  ha='center', va='center', fontsize=10,
-                 color='#555', fontweight='bold')
+                 color='#2E54A1', fontweight='bold')
     # 有买家秀区域
     if s['ugc_rate'] > 5:
         ax1.text(x_pos[i], s['no_rate'] + s['ugc_rate'] / 2,
@@ -113,9 +113,9 @@ ax1.yaxis.grid(True, linestyle='--', alpha=0.35, zorder=0)
 
 # 趋势注释箭头
 ax1.annotate('', xy=(2, 105), xytext=(0, 105),
-             arrowprops=dict(arrowstyle='->', color='#e74c3c', lw=2))
+             arrowprops=dict(arrowstyle='->', color='#4874CB', lw=2))
 ax1.text(1, 107, '赠品↓  →  买家秀率↓', ha='center', fontsize=9,
-         color='#e74c3c', fontstyle='italic')
+         color='#4874CB', fontstyle='italic')
 
 plt.tight_layout()
 plt.savefig('ugc_gift_stacked.png', dpi=150, bbox_inches='tight')
@@ -171,34 +171,34 @@ OPP_lo, OPP_hi = 260, 280
 fig2, ax2 = plt.subplots(figsize=(10, 6))
 
 # 最优价格区间底纹
-ax2.axvspan(OPP_lo, OPP_hi, color='#f9e79f', alpha=0.65, label='最优价格区间 (260-280元)', zorder=2)
+ax2.axvspan(OPP_lo, OPP_hi, color='#DAE3F5', alpha=0.65, label='最优价格区间 (260-280元)', zorder=2)
 
 # 四条曲线
-ax2.plot(prices, too_cheap, color='#3498db',  linewidth=2.5, linestyle='--', label='太便宜（低质疑虑）')
-ax2.plot(prices, cheap,     color='#27ae60',  linewidth=2.5, linestyle='-',  label='划算/可接受')
-ax2.plot(prices, expensive, color='#e67e22',  linewidth=2.5, linestyle='-',  label='有点贵')
-ax2.plot(prices, too_exp,   color='#e74c3c',  linewidth=2.5, linestyle='--', label='太贵（抗拒）')
+ax2.plot(prices, too_cheap, color='#4874CB',  linewidth=2.5, linestyle='--', label='太便宜（低质疑虑）')
+ax2.plot(prices, cheap,     color='#2E54A1',  linewidth=2.5, linestyle='-',  label='划算/可接受')
+ax2.plot(prices, expensive, color='#6497CC',  linewidth=2.5, linestyle='-',  label='有点贵')
+ax2.plot(prices, too_exp,   color='#1361ED',  linewidth=2.5, linestyle='--', label='太贵（抗拒）')
 
 # 标注关键交点
 def mark_cross(ax, px, py, label, xoff=4, yoff=3):
     if px is None:
         return
-    ax.scatter([px], [py], s=80, zorder=6, color='#2c3e50')
+    ax.scatter([px], [py], s=80, zorder=6, color='#2E54A1')
     ax.annotate(f'{label}\nRMB{px:.0f}',
                 xy=(px, py), xytext=(px + xoff, py + yoff),
-                fontsize=9, color='#2c3e50', fontweight='bold',
-                arrowprops=dict(arrowstyle='->', color='#2c3e50', lw=1.2),
-                bbox=dict(boxstyle='round,pad=0.3', fc='white', ec='#ccc', alpha=0.85))
+                fontsize=9, color='#2E54A1', fontweight='bold',
+                arrowprops=dict(arrowstyle='->', color='#2E54A1', lw=1.2),
+                bbox=dict(boxstyle='round,pad=0.3', fc='#F4F6FB', ec='#6497CC', alpha=0.9))
 
 mark_cross(ax2, p_cheap_exp,  y_ce,  '可接受下限\n(PME)', xoff=-55, yoff=10)
 mark_cross(ax2, p_cheap_texp, y_ct,  '最优价格点\n(OPP)', xoff=5,   yoff=8)
 mark_cross(ax2, p_tch_texp,   y_tt,  '可接受上限\n(PMC)', xoff=-58, yoff=-16)
 
 # 区间边界虚线
-ax2.axvline(OPP_lo, color='#d4ac0d', linewidth=1.4, linestyle=':', zorder=3)
-ax2.axvline(OPP_hi, color='#d4ac0d', linewidth=1.4, linestyle=':', zorder=3)
+ax2.axvline(OPP_lo, color='#6497CC', linewidth=1.4, linestyle=':', zorder=3)
+ax2.axvline(OPP_hi, color='#6497CC', linewidth=1.4, linestyle=':', zorder=3)
 ax2.text((OPP_lo + OPP_hi) / 2, 92, '最优区间\nRMB260-280',
-         ha='center', va='top', fontsize=10, color='#7d6608', fontweight='bold')
+         ha='center', va='top', fontsize=10, color='#2E54A1', fontweight='bold')
 
 ax2.set_xlim(160, 380)
 ax2.set_ylim(0, 100)
